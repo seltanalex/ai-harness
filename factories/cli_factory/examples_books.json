@@ -1,0 +1,27 @@
+{
+  "project": {
+    "id": "book_cli",
+    "name": "Book Tracker",
+    "version": "0.1.0",
+    "description": "Track books you own and have read, with ratings."
+  },
+  "record": {
+    "name": "book",
+    "plural": "books",
+    "fields": [
+      {"name": "title", "type": "string", "required": true, "help": "Book title"},
+      {"name": "author", "type": "string", "required": true, "help": "Book author"},
+      {"name": "year", "type": "int", "help": "Publication year"},
+      {"name": "rating", "type": "int", "help": "Your rating, 1 to 5"},
+      {"name": "read", "type": "bool", "default": false, "help": "Whether you finished it"}
+    ]
+  },
+  "commands": [
+    {"name": "add", "action": "add", "help": "Add a book", "collect": ["title", "author", "year", "rating", "read"]},
+    {"name": "list", "action": "list", "help": "List books"},
+    {"name": "show", "action": "get", "help": "Show one book by id"},
+    {"name": "update", "action": "update", "help": "Update a book", "collect": ["title", "author", "year", "rating", "read"]},
+    {"name": "read", "action": "mark", "help": "Mark a book as read", "target_field": "read", "value": true},
+    {"name": "remove", "action": "delete", "help": "Remove a book by id"}
+  ]
+}

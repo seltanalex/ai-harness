@@ -1,0 +1,15 @@
+{
+  "spec_version": "1.0",
+  "project": {"name": "Inventory API", "slug": "inventory_api", "description": "Simple inventory management API"},
+  "api": {"framework": "fastapi", "version": "1.0.0", "prefix": "/api/v1"},
+  "database": {"engine": "sqlite", "name": "inventory.db"},
+  "entities": [
+    {"name": "Product", "fields": [
+      {"name": "id", "type": "integer", "primary_key": true},
+      {"name": "name", "type": "string", "required": true},
+      {"name": "price", "type": "float", "required": true},
+      {"name": "quantity", "type": "integer", "required": true}
+    ]}
+  ],
+  "features": ["crud", "validation", "openapi_docs"]
+}

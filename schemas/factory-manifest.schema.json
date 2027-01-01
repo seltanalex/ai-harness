@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Factory Manifest",
+  "type": "object",
+  "required": [
+    "manifest_version",
+    "id",
+    "name",
+    "version",
+    "type",
+    "protocol",
+    "entrypoint",
+    "capabilities",
+    "dependencies",
+    "interfaces",
+    "compatibility"
+  ],
+  "properties": {
+    "manifest_version": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    },
+    "protocol": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "transport"
+      ]
+    },
+    "entrypoint": {
+      "type": "object",
+      "required": [
+        "command",
+        "args"
+      ],
+      "properties": {
+        "command": {
+          "type": "string"
+        },
+        "args": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dependencies": {
+      "type": "object"
+    },
+    "interfaces": {
+      "type": "object"
+    },
+    "compatibility": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

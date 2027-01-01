@@ -1,0 +1,12 @@
+{
+  "project": {"id": "customer_support_agent", "name": "Customer Support Agent"},
+  "agent": {
+    "name": "Customer Support Agent",
+    "template": "basic_assistant",
+    "model": "gpt-4o-mini",
+    "system_prompt": "You are a helpful customer support assistant. Answer clearly and ask for missing details.",
+    "max_tokens": 800,
+    "temperature": 0.2
+  },
+  "provider": {"base_url": "https://api.openai.com/v1", "api_key_env": "OPENAI_API_KEY"}
+}

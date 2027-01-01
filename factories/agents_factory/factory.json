@@ -1,0 +1,13 @@
+{
+  "manifest_version": "1.0",
+  "id": "agents_factory",
+  "name": "Agents Factory",
+  "version": "3.0.0",
+  "type": "factory",
+  "protocol": {"name": "JSON-RPC", "version": "2.0", "transport": "stdio"},
+  "entrypoint": {"command": "python", "args": ["server.py"]},
+  "capabilities": ["factory.describe", "factory.health", "factory.validate", "factory.templates.list", "factory.generate", "factory.status"],
+  "dependencies": {"python": ">=3.10", "packages": []},
+  "interfaces": {"methods": ["factory.describe", "factory.health", "factory.validate", "factory.templates.list", "factory.generate", "factory.status"]},
+  "compatibility": {"core_api": ">=0.1.0,<1.0.0"}
+}

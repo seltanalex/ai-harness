@@ -1,0 +1,27 @@
+
+{
+  "manifest_version": "1.0",
+  "id": "demo_factory",
+  "name": "Demo Factory",
+  "version": "1.0.0",
+  "type": "factory",
+  "protocol": "json-rpc-2.0",
+  "entrypoint": {
+    "command": "python",
+    "args": ["server.py"]
+  },
+  "capabilities": [
+    "factory.describe",
+    "factory.health",
+    "factory.validate",
+    "factory.generate",
+    "factory.status"
+  ],
+  "dependencies":{},
+  "interfaces": [
+    "json-rpc-2.0"
+  ],
+  "compatibility": {
+    "core": ">=1.0.0"
+  }
+}

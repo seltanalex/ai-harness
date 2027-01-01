@@ -1,0 +1,60 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+logs/*
+jobs/*
+output/*
+!logs/.gitkeep
+!jobs/.gitkeep
+!output/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+
+# Local configuration
+config.local.json
+settings.local.json
+
+# Logs and temporary files
+*.log
+logs/
+tmp/
+temp/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Editors
+.vscode/
+.idea/
+
+# Operating system
+Thumbs.db
+.DS_Store
+
+# Local databases and runtime data
+*.sqlite3
+*.db
+runtime_data/

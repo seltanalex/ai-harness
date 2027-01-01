@@ -1,0 +1,22 @@
+{
+  "core": {
+    "name": "Universal JSON AI Harness",
+    "version": "0.5.0"
+  },
+  "paths": {
+    "factories": "factories",
+    "components": "components",
+    "data": "data",
+    "jobs": "jobs",
+    "logs": "logs",
+    "output": "output"
+  },
+  "rpc": {
+    "timeout_seconds": 30
+  },
+  "web": {
+    "host": "127.0.0.1",
+    "port": 8765,
+    "max_body_bytes": 2000000
+  }
+}

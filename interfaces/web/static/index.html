@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Universal JSON AI Harness</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo" aria-hidden="true">{ }</span><div><h1 data-i18n="app_title">Universal JSON AI Harness</h1><p class="sub" id="core-version"></p></div></div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="overview" data-i18n="tab_overview">Overview</button>
+      <button class="tab" data-tab="factories" data-i18n="tab_factories">Factories</button>
+      <button class="tab" data-tab="generate" data-i18n="tab_generate">Generate</button>
+      <button class="tab" data-tab="jobs" data-i18n="tab_jobs">Jobs</button>
+    </nav>
+    <div class="tools">
+      <button id="btn-rediscover" class="ghost" data-i18n="rediscover">Rediscover</button>
+      <button id="btn-lang" class="ghost" aria-label="Language">عربي</button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <main>
+    <section id="tab-overview" class="panel">
+      <div id="stats" class="stats"></div>
+      <div id="disc-errors"></div>
+    </section>
+
+    <section id="tab-factories" class="panel" hidden>
+      <div id="factory-list" class="cards"></div>
+      <div id="factory-detail" class="detail" hidden></div>
+    </section>
+
+    <section id="tab-generate" class="panel" hidden>
+      <div class="form">
+        <label for="gen-factory" data-i18n="factory">Factory</label>
+        <select id="gen-factory"></select>
+
+        <label for="gen-example" data-i18n="example">Example specification</label>
+        <select id="gen-example"></select>
+
+        <label for="gen-file" data-i18n="upload">Or upload a JSON file</label>
+        <input id="gen-file" type="file" accept=".json,application/json">
+
+        <label for="gen-json" data-i18n="spec">Specification (JSON)</label>
+        <textarea id="gen-json" spellcheck="false" rows="16" dir="ltr"></textarea>
+
+        <div class="row">
+          <button id="btn-validate" class="secondary" data-i18n="validate">Validate</button>
+          <button id="btn-generate" class="primary" data-i18n="generate">Generate</button>
+        </div>
+        <div id="gen-result" class="result" hidden></div>
+      </div>
+    </section>
+
+    <section id="tab-jobs" class="panel" hidden>
+      <div class="table-wrap"><table id="jobs-table"><thead><tr>
+        <th data-i18n="col_job">Job</th><th data-i18n="col_factory">Factory</th><th data-i18n="col_status">Status</th><th data-i18n="col_created">Created</th><th></th>
+      </tr></thead><tbody></tbody></table></div>
+      <p id="jobs-empty" class="muted" data-i18n="no_jobs" hidden>No jobs yet.</p>
+      <div id="job-detail" class="detail" hidden></div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

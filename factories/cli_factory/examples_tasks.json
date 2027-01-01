@@ -1,0 +1,39 @@
+{
+  "project": {
+    "id": "task_cli",
+    "name": "Task CLI",
+    "version": "0.1.0",
+    "description": "A tiny task manager that stores tasks in a local JSON file."
+  },
+  "record": {
+    "name": "task",
+    "plural": "tasks",
+    "fields": [
+      {"name": "title", "type": "string", "required": true, "help": "What needs to be done"},
+      {"name": "notes", "type": "string", "help": "Optional details"},
+      {
+        "name": "status",
+        "type": "choice",
+        "choices": ["todo", "in_progress", "done"],
+        "default": "todo",
+        "help": "Current status"
+      },
+      {
+        "name": "priority",
+        "type": "choice",
+        "choices": ["low", "normal", "high"],
+        "default": "normal",
+        "help": "How urgent the task is"
+      }
+    ]
+  },
+  "storage": {"type": "json", "path": "data/tasks.json"},
+  "commands": [
+    {"name": "add", "action": "add", "help": "Add a new task", "collect": ["title", "notes", "status", "priority"]},
+    {"name": "list", "action": "list", "help": "List tasks (filter with --status / --priority)"},
+    {"name": "show", "action": "get", "help": "Show one task by id"},
+    {"name": "update", "action": "update", "help": "Update fields of a task", "collect": ["title", "notes", "status", "priority"]},
+    {"name": "done", "action": "mark", "help": "Mark a task as done", "target_field": "status", "value": "done"},
+    {"name": "delete", "action": "delete", "help": "Delete a task by id"}
+  ]
+}

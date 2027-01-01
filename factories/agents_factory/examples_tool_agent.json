@@ -1,0 +1,5 @@
+{
+  "project": {"id": "finance_helper_agent", "name": "Finance Helper Agent"},
+  "agent": {"name": "Finance Helper", "template": "tool_agent", "model": "gpt-4o-mini", "system_prompt": "You are a careful finance helper. Never invent figures.", "max_tokens": 800, "temperature": 0.1},
+  "provider": {"base_url": "https://api.openai.com/v1", "api_key_env": "OPENAI_API_KEY"}
+}
