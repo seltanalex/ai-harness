@@ -6,6 +6,30 @@ Universal AI Harness provides a local execution environment where independently 
 
 > **Project status:** V5.1 development snapshot. This repository contains a working Core, CLI, local Web Dashboard, and three example factories. Some capabilities described in the roadmap are not implemented yet. See [Project Status](docs/ROADMAP.md).
 
+**[Live preview](https://ai-harness-six.vercel.app)**: a static page of screenshots. The dashboard itself runs only on your own machine.
+
+## Screenshots
+
+**Overview: factory and job counts**
+
+![Overview: factory and job counts](docs/images/overview.png)
+
+**Installed factories**
+
+![Installed factories](docs/images/factories.png)
+
+**Generate a project from a JSON specification**
+
+![Generate a project from a JSON specification](docs/images/generate.png)
+
+**Command-line menu**
+
+![Command-line menu](docs/images/cli-menu.png)
+
+**Starting the local dashboard**
+
+![Starting the local dashboard](docs/images/cli-server.png)
+
 ## Why Universal AI Harness?
 
 Software-generation workflows often become tightly coupled to one generator, one user interface, or one project type. Universal AI Harness separates the host from the factories that perform specific work.
@@ -257,7 +281,7 @@ Planned areas include a stable external REST API, richer component/skill/script/
 
 ## License
 
-The proposed license for this project is **Apache-2.0**. Before publishing, replace the copyright-holder placeholder in `LICENSE` with the correct individual or legal entity and confirm that you have the right to license every included file. See [LICENSE](LICENSE).
+This project is licensed under **Apache-2.0**. See [LICENSE](LICENSE).
 
 ## Acknowledgements
 

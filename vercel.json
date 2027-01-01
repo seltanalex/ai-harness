@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "ls -A . preview-page docs; rm -rf public && mkdir public && cp preview-page/index.html public/ && cp -r docs/images public/images",
+  "outputDirectory": "public"
+}

@@ -6,6 +6,7 @@ lifecycle, output directory policy, error shapes) is identical everywhere.
 """
 from __future__ import annotations
 
+import json
 import re
 import threading
 import time
@@ -77,6 +78,12 @@ class HarnessService:
             "examples": [e["name"] for e in self.examples(factory_id)],
         }
 
+    def install_dependencies(self, factory_id: str, quiet: bool = False) -> dict[str, Any]:
+        item = self._factory(factory_id)
+        installed = self.app.dependencies.install(item.manifest, quiet=quiet)
+        return {"factory_id": factory_id, "requirements": installed,
+                "dependencies": self.app.dependencies.check(item.manifest)}
+
     def factory_health(self, factory_id: str) -> dict[str, Any]:
         started = time.monotonic()
         try:
@@ -113,6 +120,16 @@ class HarnessService:
         errors = self.app.json_engine.validate_basic(data)
         if errors:
             raise ServiceError("; ".join(errors))
+        return data
+
+    def parse_json_text(self, text: str) -> dict[str, Any]:
+        """Parse raw JSON text from an untrusted caller; never treats it as a file path."""
+        try:
+            data = json.loads(text)
+        except ValueError as exc:
+            raise ServiceError(f"Invalid JSON: {exc}") from exc
+        if not isinstance(data, dict):
+            raise ServiceError("The top-level JSON value must be an object.")
         return data
 
     def validate(self, factory_id: str, specification: dict[str, Any]) -> dict[str, Any]:

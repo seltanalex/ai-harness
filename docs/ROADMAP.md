@@ -23,6 +23,15 @@ This document distinguishes V5.1 implementation from future proposals.
 | Full Skills/Scripts/Libraries management UI | Not established in V5.1 | Proposed extension area |
 | Factory sandboxing | Not implemented | Important security work |
 
+## Unintegrated V6 REST draft
+
+`factories/harness_v6_rest_api.zip` holds a draft REST API and a `web_factory` manifest. It is not part of V5.1 and is not loaded by the Harness. Before integrating it:
+
+- `/v1/autofix` calls `HarnessService.autofix`, which does not exist in this repository.
+- `web_factory` has a manifest but no `server.py`.
+- With no API keys configured, `run_v6_rest.py` enables a fixed admin key (`dev-local-key`). Remove that fallback.
+- It has no tests.
+
 ## Recommended development sequence
 
 ### Phase 1: Stabilize V5.1
