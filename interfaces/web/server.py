@@ -210,7 +210,7 @@ class Handler(BaseHTTPRequestHandler):
         if not isinstance(factory_id, str):
             raise HarnessError("factory_id is required.")
         if isinstance(spec, str):  # raw uploaded text
-            spec = self.svc.parse_json(spec)
+            spec = self.svc.parse_json_text(spec)
         if not isinstance(spec, dict):
             raise HarnessError("specification must be a JSON object.")
         return factory_id, spec

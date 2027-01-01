@@ -21,6 +21,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("components", help="list components")
     sub.add_parser("jobs", help="list jobs")
     f = sub.add_parser("factory", help="factory details and dependency check"); f.add_argument("factory_id")
+    d = sub.add_parser("install-deps", help="pip-install a factory's declared packages"); d.add_argument("factory_id")
     h = sub.add_parser("health", help="factory health check"); h.add_argument("factory_id")
     j = sub.add_parser("job", help="show one job"); j.add_argument("job_id")
     v = sub.add_parser("validate", help="validate a JSON spec with a factory")
@@ -62,6 +63,11 @@ def main(app, argv: list[str] | None = None, ui: UI | None = None) -> int:
             d = svc.factory_details(args.factory_id)
             _emit(ui, args.json, d, lambda: ui.json(d))
             return 0 if d["dependencies"]["status"] == "ok" else 2
+        elif args.command == "install-deps":
+            r = svc.install_dependencies(args.factory_id, quiet=args.json)
+            _emit(ui, args.json, r, lambda: ui.ok(
+                f"Installed: {', '.join(r['requirements'])}" if r["requirements"] else "No packages declared."))
+            return 0 if r["dependencies"]["status"] == "ok" else 2
         elif args.command == "health":
             h = svc.factory_health(args.factory_id)
             _emit(ui, args.json, h, lambda: (ui.ok if h["ok"] else ui.err)(
