@@ -3,7 +3,8 @@ name: Feature request
 about: Propose a feature or architectural improvement
 title: "[Feature]: "
 labels: enhancement
-assignees: ""
+assignees: ''
+
 ---
 
 ## Problem
